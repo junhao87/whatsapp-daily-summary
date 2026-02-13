@@ -1,0 +1,25 @@
+name: Daily WhatsApp Summary
+
+on:
+  schedule:
+    - cron: "0 1 * * *"   # 马来西亚 9AM
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - run: pip install requests
+
+      - run: python send_summary.py
+        env:
+          WA_TOKEN: ${{ secrets.WA_TOKEN }}
+          WA_PHONE_NUMBER_ID: ${{ secrets.WA_PHONE_NUMBER_ID }}
+          WA_RECIPIENTS: ${{ secrets.WA_RECIPIENTS }}
